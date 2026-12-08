@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write data/matches.json for the website from the Play-Cricket API.
 
-Run by .github/workflows/matches.yml. Needs the repository secret
+Run by .github/workflows/matches.yml every Sunday afternoon (in October to
+March only the first Sunday of the month calls Play-Cricket). Needs the repository secret
 PLAY_CRICKET_API_TOKEN (the same key the socials automation uses).
 
 Only senior teams are included; junior teams are never shown on the site.
@@ -29,6 +30,7 @@ SCORECARD = "https://newbyhall.play-cricket.com/website/results/{id}"
 API = "https://play-cricket.com/api/v2"
 OUT = Path(__file__).resolve().parent.parent / "data" / "matches.json"
 KEEPALIVE_DAYS = 25         # rewrite at least this often, so GitHub keeps the schedule running
+OFF_SEASON = {10, 11, 12, 1, 2, 3}  # months when scheduled runs only check on the first Sunday
 
 OUTCOME = {"draw": "Draw", "tie": "Tie", "abandoned": "Abandoned",
            "cancelled": "Cancelled", "conceded": "Conceded", "win": "Won", "loss": "Lost"}
@@ -131,6 +133,10 @@ def main() -> None:
         CLUB_ID = str(load_sample(folder, "club.json").get("club_id", CLUB_ID))
         today = date(season, 1, 1)
     else:
+        # Play-Cricket asks for minimal use: two calls a week in season, two a month otherwise.
+        if os.environ.get("EVENT") == "schedule" and today.month in OFF_SEASON and today.day > 7:
+            print("Off-season: Play-Cricket is only checked on the first Sunday of the month")
+            return
         matches = api_get("matches.json", site_id=SITE_ID, season=season).get("matches") or []
         results = api_get("result_summary.json", site_id=SITE_ID, season=season).get("result_summary") or []
 

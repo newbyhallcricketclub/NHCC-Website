@@ -37,7 +37,7 @@ Until step 3 is done, the form tells people it isn't switched on yet and gives t
 
 The Matches section always links to Play-Cricket. When `data/matches.json` has matches in it, the page also shows the next four fixtures and the last four results (senior teams only).
 
-The file is updated by the **Update fixtures and results** workflow (`.github/workflows/matches.yml`, which runs `scripts/update_matches.py`). It checks Play-Cricket twice a day from April to September and on Monday mornings the rest of the year, and saves the file only when something has changed (plus once a month, so GitHub keeps the schedule switched on).
+The file is updated by the **Update fixtures and results** workflow (`.github/workflows/matches.yml`, which runs `scripts/update_matches.py`). It checks Play-Cricket on Sunday afternoons (two API calls) from April to September, and on the first Sunday of the month from October to March. It saves the file only when something has changed, plus once a month so GitHub keeps the schedule switched on. Midweek results appear the following Sunday. This repository is public, so the workflow uses none of the club's free GitHub Actions minutes.
 
 **One-off setup:** on GitHub, open this repository, go to **Settings > Secrets and variables > Actions > New repository secret**, name it `PLAY_CRICKET_API_TOKEN` and paste in the ECB API key (the same key the socials automation uses; secrets can't be copied between repositories). Then open the **Actions** tab, choose **Update fixtures and results** and press **Run workflow** to check it works.
 
