@@ -19,17 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
+      # The runner's own Python is enough: the script uses only the standard library.
       - name: Fetch from Play-Cricket
         env:
           PLAY_CRICKET_API_TOKEN: ${{ secrets.PLAY_CRICKET_API_TOKEN }}
           EVENT: ${{ github.event_name }}
-        run: python scripts/update_matches.py
+        run: python3 scripts/update_matches.py
 
       - name: Save any changes
         run: |
