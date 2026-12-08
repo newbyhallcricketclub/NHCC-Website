@@ -8,7 +8,9 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 | --- | --- |
 | `index.html` | All the words on the page. Each section starts with a comment such as `<!-- ===== PLAY ===== -->` |
 | `css/site.css` | Colours, fonts and layout. Club colours are at the top |
-| `js/site.js` | Mobile menu, copy-email button, fixtures feed and the safeguarding form |
+| `js/site.js` | Mobile menu, copy-email button, fixtures feed, safeguarding panel and form |
+| `scripts/update_matches.py` | Fetches fixtures and results from Play-Cricket (run by the workflow below) |
+| `data/matches.json` | The latest fixtures and results, written by that script |
 | `images/` | Photos (each in two sizes), crest, sponsor logo and the picture used when the site is shared |
 | `fonts/` | Montserrat, the font used on the club's social media graphics (free to use under the OFL licence) |
 
@@ -33,7 +35,13 @@ Until step 3 is done, the form tells people it isn't switched on yet and gives t
 
 ## Fixtures and results feed
 
-The Matches section always links to Play-Cricket. If a file called `data/matches.json` exists, the page also shows the next four fixtures and the last four results. It's meant to be written automatically by the club's Play-Cricket automation (the `nhcc-socials` project) once the API key is live. The format:
+The Matches section always links to Play-Cricket. When `data/matches.json` has matches in it, the page also shows the next four fixtures and the last four results (senior teams only).
+
+The file is updated by the **Update fixtures and results** workflow (`.github/workflows/matches.yml`, which runs `scripts/update_matches.py`). It checks Play-Cricket twice a day from April to September and on Monday mornings the rest of the year, and saves the file only when something has changed (plus once a month, so GitHub keeps the schedule switched on).
+
+**One-off setup:** on GitHub, open this repository, go to **Settings > Secrets and variables > Actions > New repository secret**, name it `PLAY_CRICKET_API_TOKEN` and paste in the ECB API key (the same key the socials automation uses; secrets can't be copied between repositories). Then open the **Actions** tab, choose **Update fixtures and results** and press **Run workflow** to check it works.
+
+The format of the file:
 
 ```json
 {
