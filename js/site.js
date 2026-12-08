@@ -10,6 +10,15 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') menu.removeAttribute('open'); });
   }
 
+  /* Safeguarding panel: opens when someone follows a link to it */
+  var sg = document.getElementById('safeguarding-panel');
+  if (sg) {
+    var openSg = function () { if (location.hash === '#safeguarding') sg.open = true; };
+    document.addEventListener('click', function (e) { if (e.target.closest('a[href="#safeguarding"]')) sg.open = true; });
+    window.addEventListener('hashchange', openSg);
+    openSg();
+  }
+
   /* Copy the club email address */
   var copyBtn = document.querySelector('.copy');
   if (copyBtn) {
