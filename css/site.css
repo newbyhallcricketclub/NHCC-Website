@@ -147,6 +147,7 @@ section[id],[id].anchor{scroll-margin-top:calc(var(--header-h) + 12px)}
 .ticks{list-style:none;margin:0 0 1.5rem;padding:0}
 .ticks li{position:relative;padding:.55rem 0 .55rem 2rem;border-bottom:1px solid rgba(255,255,255,.12)}
 .ticks li::before{content:"";position:absolute;left:0;top:1rem;width:14px;height:8px;border-left:3px solid var(--yellow);border-bottom:3px solid var(--yellow);transform:rotate(-45deg)}
+.example-label{margin:0 0 .6rem;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
 .prizes{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;margin:0 0 1.5rem;padding:0;list-style:none}
 .prizes li{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:.6rem .4rem;text-align:center}
 .prizes b{display:block;font-size:1.3rem;color:var(--white)}
@@ -172,10 +173,14 @@ section[id],[id].anchor{scroll-margin-top:calc(var(--header-h) + 12px)}
 .privacy{margin-top:1rem;font-size:.86rem;max-width:none}
 
 /* sponsors */
-.main-sponsor{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1rem 1.25rem;margin:1.5rem 0}
-.main-sponsor img{width:132px;height:auto}
-.main-sponsor p{margin:0}
-.main-sponsor .label{display:block;font-size:.75rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.sponsor-row{list-style:none;margin:2.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;align-items:stretch;gap:1rem}
+.sponsor-row li{flex:1 1 150px;max-width:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;background:var(--white);border:1px solid var(--line);border-radius:var(--radius);padding:1.1rem 1rem;text-align:center}
+.sponsor-row li.main{flex:2 1 280px;max-width:440px;border-top:4px solid var(--yellow);padding:1.6rem 1.25rem}
+.sponsor-row img{max-height:70px;width:auto}
+.sponsor-row .main img{max-height:130px}
+.sponsor-row span{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sponsor-row .main span{font-size:.85rem;color:var(--navy)}
+.sponsor-row .wordmark{display:flex;align-items:center;min-height:70px;font-size:1.3rem;font-weight:800;color:var(--navy);text-decoration:none}
 
 /* find us */
 .address{font-style:normal;font-weight:600;color:var(--navy);margin:0 0 1rem}

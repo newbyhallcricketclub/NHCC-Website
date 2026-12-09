@@ -18,7 +18,8 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 
 - **Each spring:** check the divisions in the Play section, the fees and the training text.
 - **When the committee changes:** update the committee list in the Contact section.
-- **When sponsors change:** swap the logo in `images/` and the name and link in the Sponsors section.
+- **When sponsors change:** put the logo in `images/` and copy the example block in the sponsor row (Sponsors section of `index.html`). The main sponsor stays first and shows larger. Ask sponsors for a high-resolution PNG or SVG logo so it stays sharp.
+- **Monthly Draw:** the prizes shown are the worked example from the lottery rules. Update them only if the rules change.
 
 ## Safeguarding form
 
