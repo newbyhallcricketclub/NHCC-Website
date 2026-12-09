@@ -20,18 +20,14 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 - **When the committee changes:** update the committee list in the Contact section.
 - **When sponsors change:** swap the logo in `images/` and the name and link in the Sponsors section.
 
-## Safeguarding form: one-off setup
+## Safeguarding form
 
-The form sends messages to the Club Safeguarding Officers through [Formspree](https://formspree.io), so their email addresses never appear on the website.
+The form sends messages through [Formspree](https://formspree.io) (form ID `xyejkypn`, set in `index.html`) to the inbox set as the form's email, which forwards them to the Club Safeguarding Officers with Gmail filters. Their own addresses never appear on the website. The subject line is "Safeguarding message from the club website", and replying goes straight to the person who wrote in.
 
-1. Sign up to Formspree with the club email address and create a form called "Safeguarding".
-2. Set the form's email to the address the messages should go to (Formspree emails it once to confirm).
-3. Copy the form's ID (the part after `formspree.io/f/`) and put it in `index.html` in place of `YOUR_FORM_ID`.
-4. Send a test message from the live site.
-
-Formspree's free plan covers 50 messages a month. If the free plan won't send each message to both officers, set the form's email to a dedicated safeguarding inbox that forwards to both of them.
-
-Until step 3 is done, the form tells people it isn't switched on yet and gives the NSPCC and 999 numbers instead.
+- **Free plan:** 50 messages a month. Formspree keeps each one for 30 days, and anyone with the Formspree login can read them in its dashboard, so keep that login to the safeguarding officers.
+- **Changing who receives them:** in Formspree, open the form's Workflow panel and pick a different target email (link and verify the new address on the account first). Or change the Gmail forwarding filters.
+- **Settings:** leave Formspree's reCAPTCHA off (the page sends the form in the background, which it doesn't support) and keep spam filtering on. If you restrict the form to a domain, use the address the site is live at.
+- **Testing:** send a message starting with TEST from the live site and check it arrives. The private preview on Claude can't send forms.
 
 ## Fixtures and results feed
 
