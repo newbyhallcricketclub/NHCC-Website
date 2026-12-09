@@ -29,6 +29,13 @@ The form sends messages through [Formspree](https://formspree.io) (form ID `xyej
 - **Settings:** leave Formspree's reCAPTCHA off (the page sends the form in the background, which it doesn't support) and keep spam filtering on. If you restrict the form to a domain, use the address the site is live at.
 - **Testing:** send a message starting with TEST from the live site and check it arrives. The private preview on Claude can't send forms.
 
+## Club documents
+
+The PDFs in `documents/` are listed at the end of the Contact section, and some are linked from the page (the safeguarding policy, the Open to All policy and the data protection statement).
+
+- **To update one:** save the new version as a PDF with the same file name and upload it to `documents/`, replacing the old one. Change the date shown next to it in the Contact section of `index.html`.
+- **Before uploading:** take out personal phone numbers, personal email addresses, photos of people and handwritten signatures. The versions here had those removed in December 2026; the signed originals stay with the club.
+
 ## Fixtures and results feed
 
 The Matches section always links to Play-Cricket. When `data/matches.json` has matches in it, the page also shows the next four fixtures and the last four results (senior teams only).
