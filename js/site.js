@@ -77,7 +77,7 @@
         var url = safeUrl(r.url);
         return '<li><span class="when">' + niceDate(r.date) + '</span>' +
           '<span class="what">' + esc(r.team) + ' v ' + esc(r.opponent) + '</span>' +
-          '<span class="how">' + esc(r.summary) + (url ? ' · <a href="' + esc(url) + '">Scorecard</a>' : '') + '</span></li>';
+          '<span class="how">' + esc(r.summary) + (url ? ' · <a href="' + esc(url) + '" target="_blank" rel="noopener">Scorecard</a>' : '') + '</span></li>';
       }).join('') + '</ol></div>';
     }
     if (data.updated) {
