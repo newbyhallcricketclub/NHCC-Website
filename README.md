@@ -7,6 +7,7 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 | Folder or file | What it holds |
 | --- | --- |
 | `index.html` | All the words on the page. Each section starts with a comment such as `<!-- ===== PLAY ===== -->` |
+| `privacy.html` | The privacy notice, linked from the footer, the Contact section and the safeguarding form |
 | `css/site.css` | Colours, fonts and layout. Club colours are at the top |
 | `js/site.js` | Mobile menu, copy-email button, fixtures feed, safeguarding panel and form |
 | `scripts/update_matches.py` | Fetches fixtures and results from Play-Cricket (run by the workflow below) |
@@ -18,6 +19,7 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 
 - **Each spring:** check the divisions in the Play section, the fees and the training text.
 - **When the committee changes:** update the committee list in the Contact section.
+- **Each December:** read through the privacy notice and update the date at the top. Update it sooner if the club starts using a new app or service that holds people's details. If you ever add analytics, embedded maps, videos or social feeds to the site, check first whether they need a cookie banner.
 - **When sponsors change:** put the logo in `images/` and copy the example block in the sponsor row (Sponsors section of `index.html`). The main sponsor stays first and shows larger. Ask sponsors for a high-resolution PNG or SVG logo so it stays sharp.
 - **Monthly Draw:** the prizes shown are the worked example from the lottery rules. Update them only if the rules change.
 
@@ -25,7 +27,8 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 
 The form sends messages through [Formspree](https://formspree.io) (form ID `xyejkypn`, set in `index.html`) to the inbox set as the form's email, which forwards them to the Club Safeguarding Officers with Gmail filters. Their own addresses never appear on the website. The subject line is "Safeguarding message from the club website", and replying goes straight to the person who wrote in.
 
-- **Free plan:** 50 messages a month. Formspree keeps each one for 30 days, and anyone with the Formspree login can read them in its dashboard, so keep that login to the safeguarding officers.
+- **Free plan:** 50 messages a month. The dashboard shows the last 30 days, but Formspree keeps older messages until they are deleted, so the safeguarding officers should delete each one from the dashboard once it has reached their inbox.
+- **Who can read them:** anyone with the Formspree login, or with the mailbox that can reset its password. Keep both to the safeguarding officers.
 - **Changing who receives them:** in Formspree, open the form's Workflow panel and pick a different target email (link and verify the new address on the account first). Or change the Gmail forwarding filters.
 - **Settings:** leave Formspree's reCAPTCHA off (the page sends the form in the background, which it doesn't support) and keep spam filtering on. If you restrict the form to a domain, use the address the site is live at.
 - **Testing:** send a message starting with TEST from the live site and check it arrives. The private preview on Claude can't send forms.
