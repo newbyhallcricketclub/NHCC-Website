@@ -17,7 +17,8 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 
 ## Jobs each year
 
-- **Each spring:** check the divisions in the Play section, the fees and the training text.
+- **Each winter:** add the winter nets dates to the Training part of the Play section.
+- **Each spring:** check the divisions in the Play section, the fees and the training text. Take the winter nets dates down after the last session (18 April in 2027).
 - **When the committee changes:** update the committee list in the Contact section.
 - **Each December:** read through the privacy notice and update the date at the top. Update it sooner if the club starts using a new app or service that holds people's details. If you ever add analytics, embedded maps, videos or social feeds to the site, check first whether they need a cookie banner.
 - **When sponsors change:** put the logo in `images/` and copy the example block in the sponsor row (Sponsors section of `index.html`). The main sponsor stays first and shows larger. Ask sponsors for a high-resolution PNG or SVG logo so it stays sharp.
