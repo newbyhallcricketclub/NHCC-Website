@@ -1,0 +1,64 @@
+{
+ "lead": [
+  {
+   "role": "Main club sponsor",
+   "name": "In Front Australian Business Solutions",
+   "logo": "img/s-in-front-wide.png"
+  },
+  {
+   "role": "Shirt sleeve sponsor",
+   "name": "Amwins",
+   "logo": "img/s-amwins.png"
+  }
+ ],
+ "sponsors": [
+  {
+   "name": "Black Latte",
+   "logo": "img/s-black-latte.png"
+  },
+  {
+   "name": "Weatherproof Windows & Doors",
+   "logo": "img/s-weatherproof.png"
+  },
+  {
+   "name": "Tarrens",
+   "logo": "img/s-tarrens.png"
+  },
+  {
+   "name": "Hutchinson Wealth Management",
+   "logo": "img/s-hutchinson.png"
+  },
+  {
+   "name": "KRM",
+   "logo": "img/s-krm.png"
+  },
+  {
+   "name": "VPGTS",
+   "logo": "img/s-vpgts.png"
+  },
+  {
+   "name": "Little Pippins",
+   "logo": "img/s-little-pippins.png"
+  },
+  {
+   "name": "Wheatley Hill Dental Surgery",
+   "logo": "img/s-wheatley-hill.png"
+  },
+  {
+   "name": "Secure TLCS",
+   "logo": "img/s-secure-tlcs.png"
+  },
+  {
+   "name": "CSI Global",
+   "logo": "img/s-csi-global.png"
+  },
+  {
+   "name": "Mike Henstock Window Cleaner",
+   "logo": "img/s-mike-henstock.png"
+  },
+  {
+   "name": "Londis Ananya Store",
+   "logo": "img/s-londis.png"
+  }
+ ]
+}

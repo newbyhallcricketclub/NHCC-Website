@@ -13,7 +13,8 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 | `scripts/update_matches.py` | Fetches fixtures and results from Play-Cricket (run by the workflow below) |
 | `data/matches.json` | The latest fixtures and results, written by that script |
 | `images/` | Photos (each in two sizes), crest, sponsor logo and the picture used when the site is shared |
-| `fonts/` | Montserrat, the font used on the club's social media graphics (free to use under the OFL licence) |
+| `fonts/` | Montserrat and Anton, the fonts used on the club's social media graphics (free to use under the OFL licence) |
+| `screen/` | The clubhouse TV on match days (see below). Not linked from the website |
 
 ## Jobs each year
 
@@ -64,6 +65,15 @@ The format of the file:
 ```
 
 Fixtures dated before today are hidden automatically. If the file is missing or empty, the section shows the Play-Cricket buttons on their own.
+
+## Clubhouse screen
+
+`screen/` is the page the Mac mini in the clubhouse shows on match days, at newbyhallcricketclub.com/screen. It loops through a set of slides: welcome, today's teams, juniors, Monthly Draw, main sponsor, match sponsor and all sponsors.
+
+- **What changes by itself:** team sheets, dated sponsors and draw results. The socials bot (the `nhcc-socials` repository) writes them to this repository's `screen-data` branch. Don't edit or delete that branch, and don't merge it.
+- **When sponsors change:** put the logo in `screen/img/` and edit `screen/sponsors.json`. `lead` is the main and shirt sponsors, and `sponsors` is everyone else (12 fit neatly). The large main sponsor slide is in `screen/index.html`.
+- **To check it:** open `/screen/?demo` for made-up teams with buttons to step through, or `/screen/?date=2027-05-08` to see what's lined up for a day.
+- **If the wifi is down:** the Mac mini shows the last version it had (`screen/sw.js` does this).
 
 ## Photos
 

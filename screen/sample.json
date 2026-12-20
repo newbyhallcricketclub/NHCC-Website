@@ -1,0 +1,131 @@
+{
+ "teams": [
+  {
+   "date": "2027-05-08",
+   "team": "1st XI",
+   "opponent": "Oakfield CC",
+   "venue": "Home",
+   "time": "1pm",
+   "league": "Nidderdale League Div 4",
+   "players": [
+    {
+     "name": "James Hartley",
+     "c": true
+    },
+    {
+     "name": "Tom Walker"
+    },
+    {
+     "name": "Sam Ellis"
+    },
+    {
+     "name": "Will Atkinson"
+    },
+    {
+     "name": "Ben Harrison"
+    },
+    {
+     "name": "Rob Metcalfe",
+     "wk": true
+    },
+    {
+     "name": "Josh Dawson"
+    },
+    {
+     "name": "Matt Pickersgill"
+    },
+    {
+     "name": "Chris Lister"
+    },
+    {
+     "name": "Dan Kitching"
+    },
+    {
+     "name": "Alfie Wood"
+    }
+   ]
+  },
+  {
+   "date": "2027-05-08",
+   "team": "2nd XI",
+   "opponent": "Thornbeck CC",
+   "venue": "Away",
+   "time": "1pm",
+   "league": "Nidderdale League Div 7",
+   "players": [
+    {
+     "name": "Joe Nixon"
+    },
+    {
+     "name": "Callum Frost"
+    },
+    {
+     "name": "Peter Lomas"
+    },
+    {
+     "name": "Harry Speight",
+     "c": true
+    },
+    {
+     "name": "Luke Barker"
+    },
+    {
+     "name": "Owen Raistrick"
+    },
+    {
+     "name": "Nathan Coe",
+     "wk": true
+    },
+    {
+     "name": "George Tindall"
+    },
+    {
+     "name": "Simon Verity"
+    },
+    {
+     "name": "Jack Holroyd"
+    },
+    {
+     "name": "Ryan Sowden"
+    }
+   ]
+  }
+ ],
+ "sponsors": [
+  {
+   "date": "2027-05-08",
+   "type": "match",
+   "name": "VPGTS",
+   "logo": "img/s-vpgts.png"
+  }
+ ],
+ "draw": {
+  "month": "April",
+  "winners": [
+   {
+    "place": "1st",
+    "name": "Sample W",
+    "number": 23,
+    "prize": "£150"
+   },
+   {
+    "place": "2nd",
+    "name": "Another W",
+    "number": 64,
+    "prize": "£100"
+   },
+   {
+    "place": "3rd",
+    "name": "Third W",
+    "number": 15,
+    "prize": "£50"
+   },
+   {
+    "place": "4th",
+    "name": "Fourth W",
+    "number": 8,
+    "prize": "£25"
+   }
+  ]
+ }
+}
