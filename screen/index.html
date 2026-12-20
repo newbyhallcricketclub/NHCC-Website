@@ -185,7 +185,7 @@ const teamCard=(t,k)=>`<section class="card in" style="--i:${k}"><header><div cl
 /* Each slide: how long it stays up, when it shows, and what it draws. d = today's content (see pick) */
 const DEFS=[
  {id:'welcome',name:'Welcome',secs:8,show:()=>true,html:d=>`<div class="photo">${pic('../images/ground-aerial-1920.jpg','The ground from the air')}</div>
-  <h1>${lines('Welcome to','Newby Hall')}</h1>${d.teams.length?`<div class="tag up" style="--i:6">${esc(d.teams[0].team)} v ${esc(d.teams[0].opponent)}${d.teams[0].time?', '+esc(d.teams[0].time):''}</div>`:''}`},
+  <h1>${lines('Welcome to','Newby Hall CC')}</h1>${d.teams.length?`<div class="tag up" style="--i:6">${esc(d.teams[0].team)} v ${esc(d.teams[0].opponent)}${d.teams[0].time?', '+esc(d.teams[0].time):''}</div>`:''}`},
  {id:'teams',name:'Teams',secs:18,show:d=>d.teams.length,html:d=>{const one=d.teams.length===1;return `${one?`<div class="photo side">${pic('../images/bowling-1600.jpg','Newby Hall bowling')}</div>`:''}
   <h2>${lines(one?'Today’s team':'Today’s teams')}</h2>${one?'':`<div class="day up">${esc(d.day)}</div>`}<div class="cards ${one?'one':''}">${d.teams.map(teamCard).join('')}</div>`}},
  {id:'juniors',name:'Juniors',secs:9,show:()=>true,html:()=>`<h2>${lines('Interested in','Junior','cricket?')}</h2>
