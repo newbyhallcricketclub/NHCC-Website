@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<!-- The clubhouse TV on match days. See "Clubhouse screen" in README.md.
+     /screen/        what the Mac mini shows: today's teams and sponsor, filled in by the socials bot
+     /screen/?demo   made-up teams, with buttons to try it out
+     /screen/?date=2027-05-08   what will show on another day -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clubhouse match day screen | Newby Hall Cricket Club</title>
+<meta name="robots" content="noindex">
+<style>
+@font-face{font-family:Anton;src:url(../fonts/anton.woff)format("woff")}
+@font-face{font-family:Mont;font-weight:400;src:url(../fonts/montserrat-400.woff)format("woff")}
+@font-face{font-family:Mont;font-weight:600;src:url(../fonts/montserrat-600.woff)format("woff")}
+@font-face{font-family:Mont;font-weight:700;src:url(../fonts/montserrat-700.woff)format("woff")}
+@font-face{font-family:Mont;font-weight:800;src:url(../fonts/montserrat-800.woff)format("woff")}
+/* Club brand, same values as the social graphics and website */
+:root{color-scheme:dark;--navy:#1B2759;--deep:#0D1433;--yellow:#FAB900;--cream:#F7F4EA;--muted:#AEB6D6;
+--stripes:repeating-linear-gradient(109deg,rgba(255,255,255,.035) 0 120px,transparent 120px 240px)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--cream);font:16px/1.5 Mont,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,.big{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.06;text-transform:uppercase}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* The stage is always drawn at 1920 x 1080 and scaled to fit whatever it is shown on */
+#frame{position:relative;margin:0 auto;overflow:hidden;background:var(--deep)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:linear-gradient(var(--navy),var(--deep));font-size:40px;line-height:1.3}
+.slide{position:absolute;inset:0;display:none;overflow:hidden;background:var(--stripes),linear-gradient(var(--navy),var(--deep))}
+.slide.on{display:block}
+.slide>*{position:absolute}
+.photo{inset:0;overflow:hidden}
+.photo img{width:100%;height:100%;object-fit:cover;display:block;animation:drift 20s linear both}
+.foot{left:70px;right:70px;bottom:34px;height:64px;display:flex;align-items:center;gap:20px;font-size:25px;font-weight:700}
+.foot img{width:64px;height:64px;padding:8px;border-radius:50%;background:#fff;border:3px solid var(--yellow);object-fit:contain}
+.foot b{letter-spacing:.1em;text-transform:uppercase}
+.foot span{margin-left:auto}
+
+/* How things arrive once the wipe has cleared */
+.line{display:block;overflow:hidden}
+.line>span{display:block;animation:lift .75s cubic-bezier(.2,.9,.25,1) both;animation-delay:calc(.3s + var(--i,0)*90ms)}
+.up{animation:up .65s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(.45s + var(--i,0)*60ms)}
+.pop{animation:pop .7s cubic-bezier(.25,1.45,.45,1) both;animation-delay:calc(.45s + var(--i,0)*60ms)}
+.in{animation:in .7s cubic-bezier(.2,.8,.25,1) both;animation-delay:calc(.35s + var(--i,0)*90ms)}
+@keyframes lift{from{transform:translateY(105%)}}
+@keyframes up{from{transform:translateY(46px);opacity:0}}
+@keyframes pop{from{transform:scale(.7);opacity:0}}
+@keyframes in{from{transform:translateX(90px);opacity:0}}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.1)}}
+
+/* The wipe between slides */
+#wipe{position:absolute;top:0;left:-480px;height:100%;width:2880px;display:flex;transform:translateX(-3000px);z-index:5}
+#wipe i{display:block;height:100%;transform:skewX(-18deg)}
+#wipe i:nth-child(1),#wipe i:nth-child(3){flex:0 0 130px;background:var(--yellow)}
+#wipe i:nth-child(2){flex:1;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 120px,transparent 120px 240px),var(--deep)}
+#badge{position:absolute;left:810px;top:390px;width:300px;height:300px;padding:40px;border-radius:50%;background:#fff;border:12px solid var(--yellow);object-fit:contain;z-index:6;opacity:0}
+</style>
+
+<div id="frame"><div id="stage" aria-label="Clubhouse screen">
+  <div id="slides"></div>
+  <div id="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+  <img id="badge" src="img/phoenix.png" alt="">
+</div></div>
+
+<style>
+/* Welcome */
+#welcome .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(78deg,rgba(13,20,51,.94) 4%,rgba(13,20,51,.7) 38%,rgba(13,20,51,0) 72%)}
+#welcome h1{left:70px;top:250px;font-size:232px}
+#welcome h1 .line:first-child{font-size:122px}
+.tag{left:70px;max-width:850px;background:var(--yellow);color:var(--deep);font-weight:800;font-size:44px;padding:16px 34px;border-radius:10px}
+#welcome .tag{top:690px}
+/* Teams */
+#teams h2{left:70px;top:34px;font-size:92px}
+#teams .day{right:70px;top:66px;font-weight:700;font-size:40px;color:var(--yellow)}
+.cards{left:70px;right:70px;top:162px;height:804px;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:36px}
+.card{background:rgba(13,20,51,.72);border-radius:24px;padding:24px 38px 18px;display:flex;flex-direction:column}
+.card header{display:flex;align-items:center;gap:30px;padding-bottom:16px;border-bottom:4px solid var(--yellow)}
+.card header .big{font-size:88px;flex:none}
+.card header strong{display:block;font-size:40px;line-height:1.15;color:var(--yellow)}
+.card header small{display:block;font-size:27px;font-weight:600;color:var(--muted)}
+.card ol{flex:1;min-height:0;display:grid;grid-template-rows:repeat(var(--n),minmax(0,1fr));padding-top:8px}
+.card li{display:flex;align-items:center;gap:24px;font-weight:600;font-size:39px;line-height:1;border-bottom:1px solid rgba(247,244,234,.13)}
+.card li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.card li span{line-height:1.25}
+.card li:last-child{border:0}
+.card li i{font:400 38px/1 Anton,Impact,sans-serif;color:var(--yellow);flex:0 0 46px;text-align:right}
+.card li em{flex:none;margin-left:auto;font:800 24px/1 Mont,sans-serif;color:var(--yellow);border:3px solid var(--yellow);border-radius:30px;padding:8px 16px}
+.card li em+em{margin-left:0}
+.cards.one{right:820px}
+#teams .side{left:1130px;right:0;top:0;bottom:0;clip-path:polygon(210px 0,100% 0,100% 100%,0 100%)}
+#teams .side img{object-position:72% 50%}
+/* Juniors */
+#juniors{background:repeating-linear-gradient(109deg,rgba(255,255,255,.1) 0 120px,transparent 120px 240px),var(--yellow);color:var(--deep)}
+#juniors h2{left:70px;top:120px;font-size:186px}
+#juniors h2 .line:first-child{font-size:100px}
+#juniors ul{left:70px;top:690px;width:860px;display:grid;gap:14px;font-size:44px;font-weight:600}
+#juniors ul b{font-weight:800}
+#juniors .ask{left:70px;top:850px;font-size:40px;font-weight:600}
+#juniors .art{right:70px;top:240px;width:900px;border-radius:26px;border:12px solid #fff}
+/* Monthly Draw */
+#draw h2{left:70px;top:80px;font-size:210px}
+#draw h2 .line:last-child{color:var(--yellow)}
+#draw .how{left:70px;top:560px;width:800px;font-size:46px;font-weight:700;line-height:1.25}
+#draw .qr{left:70px;top:716px;display:flex;align-items:center;gap:32px;font-size:38px;font-weight:600;line-height:1.3}
+#draw .qr img{width:224px;height:224px;background:#fff;border-radius:16px;padding:14px;image-rendering:pixelated}
+#draw h3{left:900px;top:84px;margin:0;font:400 72px/1.1 Anton,Impact,sans-serif;text-transform:uppercase}
+#draw ol{left:900px;right:70px;top:190px;display:grid;gap:18px}
+#draw li{display:flex;align-items:center;gap:36px;height:158px;padding:0 40px;border-radius:22px;background:rgba(13,20,51,.72)}
+#draw li:first-child{background:var(--yellow);color:var(--deep)}
+#draw li .big{font-size:70px;width:130px;color:var(--yellow)}
+#draw li:first-child .big{color:inherit}
+#draw li b{display:block;font-size:48px;line-height:1.15}
+#draw li small{font-size:30px;font-weight:600;color:var(--muted)}
+#draw li:first-child small{color:inherit}
+#draw li .big.prize{margin-left:auto;width:auto;font-size:96px;color:inherit}
+#draw .rules{left:900px;right:70px;top:912px;font-size:24px;line-height:1.4;color:var(--muted)}
+/* Main sponsor */
+#main{background:#fff;color:var(--navy)}
+#main .photo{right:860px;clip-path:polygon(0 0,100% 0,calc(100% - 351px) 100%,0 100%)}
+#main .photo img{object-position:38% 50%}
+#main .photo::after{content:"";position:absolute;inset:auto 0 0;height:260px;background:linear-gradient(transparent,rgba(13,20,51,.85))}
+#main .bar{left:0;top:0;width:100%;height:100%;background:var(--yellow);clip-path:polygon(1060px 0,1096px 0,745px 100%,709px 100%)}
+#main h2{left:1120px;right:50px;top:92px;font-size:92px;white-space:nowrap;text-align:center}
+#main .logo{left:1120px;top:236px;width:700px;height:700px}
+#main .foot b{color:var(--cream)}
+/* Match sponsor */
+.match h2{left:70px;top:290px;font-size:206px}
+.match p{left:74px;top:550px;font-size:54px;font-weight:700;color:var(--yellow)}
+.match .tag{top:670px}
+.white{background:#fff;border-radius:28px;display:grid;place-items:center}
+.match .white{right:70px;top:130px;width:850px;height:800px;padding:90px}
+.match .white img{width:100%;height:100%;object-fit:contain}
+.match .white .big{color:var(--navy);font-size:100px;text-align:center;overflow-wrap:anywhere}
+/* All sponsors */
+#all h2{left:70px;top:70px;font-size:128px}
+#all .lead{left:70px;width:560px;display:grid;gap:12px;font-size:32px;font-weight:700;color:var(--yellow)}
+#all .lead .white{height:150px;padding:18px 34px}
+#all .white img{max-width:100%;max-height:100%;object-fit:contain}
+#all ul{left:690px;right:70px;top:70px;bottom:124px;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:20px}
+#all li{padding:24px;border-radius:20px}
+#all li img{width:100%;height:100%}
+
+/* Controls for trying it out. Only shown with ?demo. */
+#bench{max-width:1100px;margin:0 auto;padding:18px 16px 40px;display:grid;gap:16px}
+#bench div{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:600 16px/1.2 Mont,sans-serif;color:var(--cream);background:var(--navy);border:2px solid #3a4884;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer}
+button:hover{border-color:var(--muted)}
+button:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+button[aria-current=true],button[aria-pressed=true],#play{background:var(--yellow);border-color:var(--yellow);color:var(--deep)}
+#play{min-width:96px}
+#bench p{color:var(--muted);max-width:68ch}
+#bench h2{font:700 16px/1.4 Mont,sans-serif;text-transform:none;flex:0 0 100%}
+body.tv{overflow:hidden;cursor:none}
+body.tv #bench{display:none}
+</style>
+
+<section id="bench" aria-label="Try it out">
+  <div><button id="prev">Back</button><button id="play">Pause</button><button id="next">Next</button><button id="full">Full screen</button></div>
+  <div id="chips"></div>
+  <div><h2>Try a different week</h2><button id="t-second" aria-pressed="true">Both teams playing</button><button id="t-sponsor" aria-pressed="true">Match sponsor booked</button></div>
+  <p id="note">Demo: the teams, fixtures and draw winners are made up.</p>
+  <p id="calm" hidden>Reduce Motion is on for this device, so you’re seeing plain fades. The TV will show the full animation.</p>
+</section>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const query=new URLSearchParams(location.search),demo=query.has('demo');
+const LIVE='https://raw.githubusercontent.com/newbyhallcricketclub/NHCC-Website/screen-data/';
+const content={fixed:{},week:{}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const foot=`<div class="foot"><img src="img/phoenix.png" alt=""><b>Newby Hall Cricket Club</b><span>@newbyhallcricketclub</span></div>`;
+const lines=(...t)=>t.map((x,i)=>`<span class="line"><span style="--i:${i}">${esc(x)}</span></span>`).join('');
+const pic=(src,alt)=>`<img ${src.startsWith('http')?'crossorigin ':''}src="${esc(src)}" alt="${esc(alt)}">`;
+const teamCard=(t,k)=>`<section class="card in" style="--i:${k}"><header><div class="big">${esc(t.team)}</div><div><strong>v ${esc(t.opponent)}</strong><small>${esc([t.venue,t.time,t.league].filter(Boolean).join(' · '))}</small></div></header>
+<ol style="--n:${Math.max(11,t.players.length)}">${t.players.map((p,i)=>`<li class="up" style="--i:${i+k*3}"><i>${i+1}</i><span>${esc(p.name)}</span>${p.c?'<em>C</em>':''}${p.wk?'<em>WK</em>':''}</li>`).join('')}</ol></section>`;
+
+/* Each slide: how long it stays up, when it shows, and what it draws. d = today's content (see pick) */
+const DEFS=[
+ {id:'welcome',name:'Welcome',secs:8,show:()=>true,html:d=>`<div class="photo">${pic('../images/ground-aerial-1920.jpg','The ground from the air')}</div>
+  <h1>${lines('Welcome to','Newby Hall')}</h1>${d.teams.length?`<div class="tag up" style="--i:6">${esc(d.teams[0].team)} v ${esc(d.teams[0].opponent)}${d.teams[0].time?', '+esc(d.teams[0].time):''}</div>`:''}`},
+ {id:'teams',name:'Teams',secs:18,show:d=>d.teams.length,html:d=>{const one=d.teams.length===1;return `${one?`<div class="photo side">${pic('../images/bowling-1600.jpg','Newby Hall bowling')}</div>`:''}
+  <h2>${lines(one?'Today’s team':'Today’s teams')}</h2>${one?'':`<div class="day up">${esc(d.day)}</div>`}<div class="cards ${one?'one':''}">${d.teams.map(teamCard).join('')}</div>`}},
+ {id:'juniors',name:'Juniors',secs:9,show:()=>true,html:()=>`<h2>${lines('Interested in','Junior','cricket?')}</h2>
+  <ul><li class="up" style="--i:5"><b>All Stars</b> for ages 5 to 8</li><li class="up" style="--i:7"><b>Dynamos</b> for ages 8 to 11</li></ul><p class="ask up" style="--i:9">Ask at the bar to find out more</p>
+  <img class="art pop" style="--i:4" src="img/juniors.png" alt="All Stars Cricket and Dynamos Cricket">`},
+ {id:'draw',name:'Monthly Draw',secs:15,show:d=>d.draw,html:d=>`<h2>${lines('Monthly','Draw')}</h2>
+  <p class="how up" style="--i:3">£5 a number.<br>Four cash prizes every month.</p>
+  <div class="qr up" style="--i:5">${pic('img/qr-draw.png','QR code for the Monthly Draw page')}<span>Scan to find out<br>how to join</span></div>
+  <h3 class="up">${esc(d.draw.month)} winners</h3>
+  <ol>${d.draw.winners.map((w,i)=>`<li class="in" style="--i:${i*2+2}"><span class="big">${esc(w.place)}</span><span><b>${esc(w.name)}</b><small>Number ${esc(w.number)}</small></span><span class="big prize">${esc(w.prize)}</span></li>`).join('')}</ol>
+  <p class="rules">Players must be 16 or over. Please play responsibly. Registered with North Yorkshire Council as a small society lottery (187875).</p>`},
+ {id:'main',name:'Main sponsor',secs:8,show:()=>true,html:()=>`<div class="photo">${pic('../images/pull-sponsor-1600.jpg','A Newby Hall batter in an In Front shirt')}</div><div class="bar"></div>
+  <h2>${lines('Main club sponsor')}</h2><img class="logo pop" style="--i:4" src="img/in-front-round.png" alt="In Front Australian Business Solutions">`},
+ {id:'all',name:'All sponsors',secs:12,show:()=>true,html:d=>`<h2>${lines('Thank you','to all our','sponsors')}</h2>
+  ${d.lead.map((s,i)=>`<div class="lead up" style="top:${[510,740][i]}px;--i:${4+i*3}">${esc(s.role)}<div class="white">${pic(s.logo,s.name)}</div></div>`).join('')}
+  <ul>${d.sponsors.map((s,i)=>`<li class="white pop" style="--i:${i+3}">${pic(s.logo,s.name)}</li>`).join('')}</ul>`}
+];
+
+/* One slide for each of today's sponsors */
+const thanks=(s,i)=>({id:'match-'+i,name:s.type==='match ball'?'Match ball sponsor':'Match sponsor',secs:12,show:()=>true,cls:'match',html:()=>`<h2>${lines('Thank you')}</h2>
+  <p class="up" style="--i:3">to today’s ${esc(s.type)} sponsor</p><div class="tag up" style="--i:6">${esc(s.name)}</div>
+  <div class="white pop" style="--i:4">${s.logo?pic(s.logo,s.name):`<div class="big">${esc(s.name)}</div>`}</div>`});
+
+let d,list=[],at=-1,timer,shown='',playing=true,busy=false;
+const opt={second:true,sponsor:true};
+
+function fit(){
+  const tv=document.body.classList.contains('tv'),w=document.documentElement.clientWidth,h=innerHeight,k=Math.min(w/1920,h/1080),f=$('#frame');
+  f.style.width=1920*k+'px';f.style.height=1080*k+'px';f.style.marginTop=tv?(h-1080*k)/2+'px':'';
+  $('#stage').style.transform=`scale(${k})`;
+}
+function draw(id){
+  list=DEFS.flatMap(s=>s.id==='all'?[...d.sponsors_today.map(thanks),s]:[s]).filter(s=>s.show(d));
+  $('#slides').innerHTML=list.map(s=>`<section class="slide ${s.cls||''}" id="${s.id}">${s.html(d)}${foot}</section>`).join('');
+  $('#chips').innerHTML=list.map(s=>`<button data-id="${s.id}">${s.name}</button>`).join('');
+  at=Math.max(0,list.findIndex(s=>s.id===id));reveal();
+}
+function reveal(){
+  document.querySelectorAll('.slide').forEach((e,i)=>e.classList.toggle('on',i===at));
+  document.querySelectorAll('#chips button').forEach((e,i)=>e.setAttribute('aria-current',i===at));
+}
+function wait(){clearTimeout(timer);if(playing&&list[at])timer=setTimeout(()=>go(at+1),list[at].secs*1000)}
+function go(n){
+  if(busy||!list.length)return;busy=true;clearTimeout(timer);
+  const next=(n+list.length)%list.length;
+  if(calm){
+    const s=$('#slides');s.animate([{opacity:1},{opacity:0,offset:.5},{opacity:1}],800);
+    setTimeout(()=>arrive(next),400);setTimeout(()=>{busy=false;wait()},800);return;
+  }
+  const ease='cubic-bezier(.65,0,.2,1)';
+  $('#wipe').animate([{transform:'translateX(-3000px)',easing:ease},{transform:'translateX(0)',offset:.38},{transform:'translateX(0)',offset:.6,easing:ease},{transform:'translateX(3000px)'}],1700);
+  $('#badge').animate([{opacity:0,transform:'scale(.3)',offset:0},{opacity:0,transform:'scale(.3)',offset:.26,easing:'cubic-bezier(.25,1.5,.45,1)'},{opacity:1,transform:'scale(1)',offset:.46},{opacity:1,transform:'scale(1)',offset:.6,easing:'ease-in'},{opacity:0,transform:'scale(1.5)',offset:.72},{opacity:0,transform:'scale(1.5)',offset:1}],1700);
+  setTimeout(()=>arrive(next),860);
+  setTimeout(()=>{busy=false;wait()},1700);
+}
+/* Anything new from the bot is picked up as the loop starts again, hidden behind the wipe */
+function arrive(next){if(next||!week())at=next;reveal()}
+function week(force){
+  const now=pick(),key=JSON.stringify(now);
+  if(key===shown&&!force)return false;
+  shown=key;d=now;draw(force?list[at]?.id:'');return true;
+}
+function setPlay(v){playing=v;$('#play').textContent=v?'Pause':'Play';wait()}
+function tv(v){document.body.classList.toggle('tv',v);fit()}
+
+$('#prev').onclick=()=>go(at-1);
+$('#next').onclick=()=>go(at+1);
+$('#play').onclick=()=>setPlay(!playing);
+$('#chips').onclick=e=>{const b=e.target.closest('button');if(b)go(list.findIndex(s=>s.id===b.dataset.id))};
+for(const k of['second','sponsor'])$('#t-'+k).onclick=e=>{if(busy)return;opt[k]=!opt[k];e.currentTarget.setAttribute('aria-pressed',opt[k]);week(true);wait()};
+$('#full').hidden=!document.fullscreenEnabled;
+$('#full').onclick=()=>document.documentElement.requestFullscreen().catch(()=>{});
+document.addEventListener('fullscreenchange',()=>tv(!!document.fullscreenElement));
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(at+1);if(e.key==='ArrowLeft')go(at-1)});
+addEventListener('resize',fit);
+$('#calm').hidden=!calm;
+tv(!demo);
+
+/* Content. sponsors.json is the fixed part (main and season sponsors). week.json is written by the socials
+   bot to this repository's screen-data branch: team sheets, dated sponsors and the latest draw. */
+async function read(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error(r.status);return r.json()}
+async function load(){
+  for(const[k,url]of[['fixed','sponsors.json'],['week',demo?'sample.json':LIVE+'week.json']])
+    try{content[k]=await read(url)}catch{}        // keep what we have
+}
+function today(){
+  const t=new Date(),n=x=>String(x).padStart(2,'0');
+  return query.get('date')||(demo&&content.week.teams?.[0]?.date)||`${t.getFullYear()}-${n(t.getMonth()+1)}-${n(t.getDate())}`;
+}
+function pick(){
+  const day=today(),w=content.week,[y,m,dd]=day.split('-').map(Number);
+  const teams=(w.teams||[]).filter(t=>t.date===day).sort((a,b)=>(b.venue==='Home')-(a.venue==='Home')||(a.team<b.team?-1:1));
+  return{
+    day:new Date(y,m-1,dd).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'}),
+    teams:opt.second?teams:teams.slice(0,1),
+    sponsors_today:opt.sponsor?(w.sponsors||[]).filter(s=>s.date===day).map(s=>({...s,logo:s.logo&&(demo?'':LIVE)+s.logo})):[],
+    draw:w.draw,lead:content.fixed.lead||[],sponsors:content.fixed.sponsors||[]
+  };
+}
+load().then(()=>{week(true);wait()});
+
+/* On the Mac mini: look for changes every 10 minutes, keep the display awake, and keep a copy for when the wifi is down */
+if(!demo){
+  setInterval(load,600000);
+  const awake=()=>{if(document.visibilityState==='visible')navigator.wakeLock?.request('screen').catch(()=>{})};
+  awake();document.addEventListener('visibilitychange',awake);
+  addEventListener('load',()=>navigator.serviceWorker?.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>setTimeout(async()=>{
+    const c=await caches.open('clubhouse-screen');
+    for(const u of new Set([location.href,...performance.getEntriesByType('resource').map(r=>r.name)]))c.add(u).catch(()=>{});
+  },5000)).catch(()=>{}));
+}
+}
+</script>
+</body>
+</html>
