@@ -1,0 +1,33 @@
+{
+ "teams": [],
+ "sponsors": [],
+ "draw": {
+  "month": "December",
+  "winners": [
+   {
+    "place": "1st",
+    "name": "Laura R",
+    "number": 20,
+    "prize": "£150"
+   },
+   {
+    "place": "2nd",
+    "name": "Simon C",
+    "number": 70,
+    "prize": "£100"
+   },
+   {
+    "place": "3rd",
+    "name": "Mrs S",
+    "number": 4,
+    "prize": "£50"
+   },
+   {
+    "place": "4th",
+    "name": "Steve P",
+    "number": 63,
+    "prize": "£25"
+   }
+  ]
+ }
+}
