@@ -114,4 +114,103 @@
     });
     function show(kind, msg) { status.className = 'form-status ' + kind; status.textContent = msg; }
   }
+
+  /* Folded panels (committee, life members, enquiry forms): open when a link points at them */
+  function openPanel(hash) {
+    var el = hash && hash.length > 1 && document.getElementById(hash.slice(1));
+    if (el && (el.matches('.fold') || el.matches('.signup'))) el.open = true;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (a) openPanel(a.getAttribute('href'));
+  });
+  window.addEventListener('hashchange', function () { openPanel(location.hash); });
+  openPanel(location.hash);
+
+  /* Enquiry forms (playing, juniors, Monthly Draw).
+     ENQUIRY_URL is the web app address of scripts/enquiry_form.gs, which emails each one to the
+     club Gmail (see README.md). While it's empty, the form opens the visitor's own email app with
+     their answers filled in, so the forms work either way. */
+  var ENQUIRY_URL = '';
+  var CLUB_EMAIL = 'newbyhallcricketclub@gmail.com';
+  Array.prototype.forEach.call(document.querySelectorAll('form.enquiry'), function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var out = f.querySelector('.form-status'), btn = f.querySelector('button[type="submit"]');
+      var label = btn.textContent, fields = {}, lines = [];
+      new FormData(f).forEach(function (v, k) {
+        v = String(v).trim();
+        if (k === 'website' || !v) return;
+        fields[k] = v; lines.push(k + ': ' + v);
+      });
+      if (f.elements.website.value) return;
+      function say(kind, msg) { out.className = 'form-status ' + kind; out.textContent = msg; }
+      if (!ENQUIRY_URL || !window.fetch) {
+        say('ok', 'Your email app should now open with this filled in. Press send there to finish. If nothing opens, email ' + CLUB_EMAIL + '.');
+        location.href = 'mailto:' + CLUB_EMAIL + '?subject=' + encodeURIComponent('Website: ' + f.dataset.kind) +
+          '&body=' + encodeURIComponent(lines.join('\r\n'));
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      fetch(ENQUIRY_URL, { method: 'POST', credentials: 'omit', body: JSON.stringify({ kind: f.dataset.kind, fields: fields }) })
+        .then(function (r) { return r.json(); })
+        .then(function (r) {
+          if (!r.ok) throw new Error('not sent');
+          f.reset();
+          say('ok', 'Thank you. We’ve got your message and will be in touch.');
+        })
+        .catch(function () { say('err', 'Sorry, that didn’t send. Please email ' + CLUB_EMAIL + ' instead.'); })
+        .then(function () { btn.disabled = false; btn.textContent = label; });
+    });
+  });
+
+  /* What's on: upcoming items from data/whats-on.json. Each one disappears after its last date. */
+  var on = document.getElementById('whats-on');
+  if (on && window.fetch) {
+    fetch('data/whats-on.json', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (items) {
+        var n = new Date(), pad = function (x) { return (x < 10 ? '0' : '') + x; };
+        var today = n.getFullYear() + '-' + pad(n.getMonth() + 1) + '-' + pad(n.getDate());
+        items = items.filter(function (i) { return !i.until || i.until >= today; }).slice(0, 3);
+        if (!items.length) return;
+        document.getElementById('whats-on-list').innerHTML = items.map(function (i) {
+          return '<li><span class="when">' + esc(i.when) + '</span><span class="what">' + esc(i.title) + '</span>' +
+            '<span class="how">' + esc(i.detail) + (/^(#|https:\/\/)/.test(i.link || '') ? ' <a href="' + esc(i.link) + '">' + esc(i.linkText || 'Find out more') + '</a>' : '') + '</span></li>';
+        }).join('');
+        on.hidden = false;
+      })
+      .catch(function () { /* leave it hidden */ });
+  }
+
+  /* Latest Monthly Draw winners, as first name and initial: the same file the clubhouse screen uses,
+     written by the socials bot once the results have been approved. */
+  var win = document.getElementById('draw-winners');
+  if (win && window.fetch) {
+    fetch('https://raw.githubusercontent.com/newbyhallcricketclub/NHCC-Website/screen-data/week.json')
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        d = d && d.draw;
+        if (!d || !d.winners || !d.winners.length) return;
+        win.innerHTML = '<p class="example-label">' + esc(d.month) + ' winners</p><ul class="prizes winners">' +
+          d.winners.map(function (w) {
+            return '<li><b>' + esc(w.prize) + '</b><span>' + esc(w.place) + '</span><span class="who">' + esc(w.name) + '</span></li>';
+          }).join('') + '</ul>';
+        win.hidden = false;
+        document.getElementById('draw-example').hidden = true;
+      })
+      .catch(function () { /* the worked example stays */ });
+  }
+
+  /* Visitor numbers: Cloudflare Web Analytics, in the club's Cloudflare account. No cookies.
+     Only counts the live site, and not people whose browser asks not to be tracked. */
+  var STATS_TOKEN = 'aac16aa986e546b5b8760fc9e2d29081';
+  if (/^(www\.)?newbyhallcricketclub\.com$/.test(location.hostname) &&
+      !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+    var st = document.createElement('script');
+    st.defer = true;
+    st.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    st.setAttribute('data-cf-beacon', JSON.stringify({ token: STATS_TOKEN }));
+    document.head.appendChild(st);
+  }
 })();

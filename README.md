@@ -12,6 +12,8 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 | `js/site.js` | Mobile menu, copy-email button, fixtures feed, safeguarding panel and form |
 | `scripts/update_matches.py` | Fetches fixtures and results from Play-Cricket (run by the workflow below) |
 | `data/matches.json` | The latest fixtures and results, written by that script |
+| `data/whats-on.json` | The What's on strip (see below) |
+| `scripts/enquiry_form.gs` | Emails the enquiry forms to the club Gmail (a copy of the Google Apps Script) |
 | `images/` | Photos (each in two sizes), crest, sponsor logo and the picture used when the site is shared |
 | `fonts/` | Montserrat and Anton, the fonts used on the club's social media graphics (free to use under the OFL licence) |
 | `screen/` | The clubhouse TV on match days (see below). Not linked from the website |
@@ -23,7 +25,37 @@ The club's website: a single page (`index.html`) with its styles in `css/site.cs
 - **When the committee changes:** update the committee list in the Contact section.
 - **Each December:** read through the privacy notice and update the date at the top. Update it sooner if the club starts using a new app or service that holds people's details. If you ever add analytics, embedded maps, videos or social feeds to the site, check first whether they need a cookie banner.
 - **When sponsors change:** put the logo in `images/` and copy the example block in the sponsor row (Sponsors section of `index.html`). The main sponsor stays first and shows larger. Ask sponsors for a high-resolution PNG or SVG logo so it stays sharp.
-- **Monthly Draw:** the prizes shown are the worked example from the lottery rules. Update them only if the rules change.
+- **Juniors:** update the dates, price and "What parents ask" in the Juniors section, and the What's on strip, once All Stars and Dynamos are confirmed.
+- **Monthly Draw:** the example prizes are the worked example from the lottery rules. Update them only if the rules change.
+
+## What's on
+
+The strip under the front page numbers comes from `data/whats-on.json` and shows the first three items. Each one disappears by itself after its `until` date, and the strip hides when nothing is left. To add something, copy an existing block, keep the commas between blocks and put the soonest first.
+
+## Enquiry forms
+
+The playing, juniors and Monthly Draw forms go to the club Gmail. Until the one-off setup below is done, they open the visitor's own email app with their answers filled in.
+
+**One-off setup (so they send from the page):**
+
+1. Signed in as the club Gmail, go to script.google.com and press **New project**. Name it "Website enquiries".
+2. Replace what's there with the contents of `scripts/enquiry_form.gs` and save.
+3. Choose `authorise` in the menu at the top, press **Run** and allow it to send email.
+4. Press **Deploy > New deployment > Web app**. Set "Execute as" to **Me** and "Who has access" to **Anyone**, then deploy.
+5. Copy the web app address and put it between the quotes of `ENQUIRY_URL` in `js/site.js`. It isn't a secret.
+6. Send a TEST from each form on the live site.
+
+It sends at most 30 a day, so a burst of spam can't use up the Gmail allowance the Monthly Draw results email needs. Delete enquiries after 12 months, as the privacy notice says.
+
+Don't send these forms through the safeguarding Formspree account: that one is only for the safeguarding officers.
+
+## Monthly Draw winners
+
+The latest winners come from the socials bot's approved results (`week.json` on the `screen-data` branch), as first name and initial. If they can't be loaded, the worked example shows instead.
+
+## Visitor numbers
+
+Cloudflare Web Analytics counts visits without cookies. To see them, sign in to Cloudflare with the club Gmail and open **Web Analytics**. The code is at the end of `js/site.js`.
 
 ## Safeguarding form
 

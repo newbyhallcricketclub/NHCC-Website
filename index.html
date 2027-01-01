@@ -122,6 +122,15 @@
     </ul>
   </div>
 
+  <!-- ============ WHAT'S ON ============ -->
+  <!-- Filled in from data/whats-on.json. Past dates drop off by themselves. See README.md -->
+  <section class="section alt whats-on" id="whats-on" hidden>
+    <div class="wrap">
+      <h2 class="eyebrow">What’s on</h2>
+      <ul id="whats-on-list"></ul>
+    </div>
+  </section>
+
   <!-- ============ PLAY ============ -->
   <section class="section" id="play">
     <div class="wrap">
@@ -166,9 +175,45 @@
             <li><strong>Ripon, 4pm to 5pm</strong>Outwood Academy Ripon<br>14 and 21 March, 4, 11 and 18 April</li>
           </ul>
           <p>We share updates on our Facebook and Instagram pages. Through the summer we arrange evening practice sessions as the season goes on.</p>
-          <div class="actions">
-            <a class="btn" href="mailto:newbyhallcricketclub@gmail.com?subject=Playing%20for%20Newby%20Hall%20CC">Email us to get started</a>
-          </div>
+          <details class="signup anchor" id="play-form">
+          <summary class="btn">I’d like to play</summary>
+          <form class="form enquiry" data-kind="Playing" action="mailto:newbyhallcricketclub@gmail.com" method="POST" enctype="text/plain">
+            <h3>Tell us a bit about you</h3>
+            <div class="row">
+              <div class="field">
+                <label for="pl-name">Your name</label>
+                <input id="pl-name" name="Name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="pl-email">Your email</label>
+                <input id="pl-email" name="Email" type="email" autocomplete="email" maxlength="150" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="pl-phone">Phone number <small>(optional)</small></label>
+              <input id="pl-phone" name="Phone" type="tel" autocomplete="tel" maxlength="30">
+            </div>
+            <div class="field">
+              <label for="pl-exp">How much have you played?</label>
+              <select id="pl-exp" name="Experience" required><option value="">Please choose</option><option>New to cricket</option><option>Played a bit, or a while ago</option><option>Play regularly</option></select>
+            </div>
+            <div class="field">
+              <label for="pl-when">What would suit you?</label>
+              <select id="pl-when" name="Interested in" required><option value="">Please choose</option><option>Saturdays</option><option>Midweek evenings</option><option>Both</option><option>Just nets or training for now</option><option>Not sure yet</option></select>
+            </div>
+            <div class="field">
+              <label for="pl-msg">Anything else? <small>(optional)</small></label>
+              <textarea id="pl-msg" name="Message" maxlength="2000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="pl-website">Leave this empty</label>
+              <input id="pl-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn" type="submit">Send</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="note">We’ll use your details to reply to you. Our <a href="privacy.html">privacy notice</a> has the details.</p>
+          </form>
+        </details>
         </div>
       </div>
 
@@ -213,7 +258,7 @@
     <div class="wrap">
       <p class="eyebrow">Juniors</p>
       <h2>Junior cricket</h2>
-      <p>Our junior section is growing. We run the ECB’s All Stars and Dynamos programmes, and we’re building towards a mixed Under 9s team.</p>
+      <p>Our junior section is growing. We run the ECB’s All Stars and Dynamos programmes, and we’d love to enter a mixed Under 9s team in 2027. Kate Taylor, our Junior Chair, looks after junior cricket.</p>
       <div class="programmes">
         <div class="card">
           <span class="age">Ages 5 to 8</span>
@@ -227,11 +272,67 @@
           <p>The next step after All Stars, with skills and short, fast games. Book through the ECB website.</p>
           <p><a href="https://www.ecb.co.uk/play/dynamos-cricket" target="_blank" rel="noopener">Find Dynamos sessions</a></p>
         </div>
+        <div class="card">
+          <span class="age">Under 9s</span>
+          <h3>Under 9s team</h3>
+          <p>We’re finding enough players to make up a squad. Girls and boys are both welcome, so tell us if your child might like to play.</p>
+        </div>
       </div>
-      <div class="actions">
-        <a class="btn" href="mailto:newbyhallcricketclub@gmail.com?subject=Junior%20cricket">Ask about junior cricket</a>
-        <a class="btn ghost" href="#safeguarding">Safeguarding at the club</a>
-      </div>
+        <details class="signup anchor" id="juniors-form">
+          <summary class="btn">Register your interest</summary>
+          <form class="form enquiry" data-kind="Juniors" action="mailto:newbyhallcricketclub@gmail.com" method="POST" enctype="text/plain">
+            <h3>Register your interest</h3>
+            <p>For a parent or carer to fill in. It’s not a booking, and we don’t need your child’s name yet.</p>
+            <div class="row">
+              <div class="field">
+                <label for="jr-name">Your name</label>
+                <input id="jr-name" name="Name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="jr-email">Your email</label>
+                <input id="jr-email" name="Email" type="email" autocomplete="email" maxlength="150" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="jr-phone">Phone number <small>(optional)</small></label>
+              <input id="jr-phone" name="Phone" type="tel" autocomplete="tel" maxlength="30">
+            </div>
+            <div class="field">
+              <label for="jr-age">Your child’s age</label>
+              <select id="jr-age" name="Child’s age" required><option value="">Please choose</option><option>4 or under</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option><option>11</option><option>12 or over</option><option>More than one child</option></select>
+            </div>
+            <div class="field">
+              <label for="jr-for">What are you interested in?</label>
+              <select id="jr-for" name="Interested in" required><option value="">Please choose</option><option>All Stars</option><option>Dynamos</option><option>Under 9s team</option><option>Junior nets</option><option>Not sure yet</option></select>
+            </div>
+            <div class="field">
+              <label for="jr-help">Could you help out now and then?</label>
+              <select id="jr-help" name="Could help out" required><option value="">Please choose</option><option>Yes</option><option>Maybe</option><option>Not at the moment</option></select>
+            </div>
+            <div class="field">
+              <label for="jr-msg">Anything else? <small>(optional)</small></label>
+              <textarea id="jr-msg" name="Message" maxlength="2000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="jr-website">Leave this empty</label>
+              <input id="jr-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn" type="submit">Register interest</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="note">We’ll use your details to tell you about junior cricket at the club. Our <a href="privacy.html">privacy notice</a> has the details.</p>
+          </form>
+        </details>
+      <!-- Update when the 2027 dates and price are confirmed -->
+      <details class="fold anchor" id="parents">
+        <summary><h3>What parents ask</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="facts">
+        <li><strong>When is it?</strong>All Stars and Dynamos ran on Friday evenings last summer. We’ll share the 2027 dates once they’re set.</li>
+        <li><strong>What does it cost?</strong>The ECB’s recommended price is £50 for the course. We’ll confirm the 2027 price when booking opens.</li>
+        <li><strong>Do they need to have played before?</strong>No. Both programmes are made for beginners.</li>
+        <li><strong>What should they bring?</strong>Trainers, comfy clothes and a drink.</li>
+      </ul>
+      </details>
+      <p><a href="#safeguarding">Safeguarding at the club</a></p>
     </div>
   </section>
 
@@ -242,10 +343,52 @@
         <p class="eyebrow">Monthly Draw</p>
         <h2>Win cash prizes and support the club</h2>
         <div class="big-price"><b>£5</b><span>a number, each month</span></div>
-        <a class="btn" href="mailto:newbyhallcricketclub@gmail.com?subject=Monthly%20Draw">Ask about joining</a>
+        <details class="signup anchor" id="draw-form">
+          <summary class="btn">I’d like to join</summary>
+          <form class="form enquiry" data-kind="Monthly Draw" action="mailto:newbyhallcricketclub@gmail.com" method="POST" enctype="text/plain">
+            <h3>Join the Monthly Draw</h3>
+            <p>No payment now. We’ll reply with how to set up your standing order.</p>
+            <div class="row">
+              <div class="field">
+                <label for="dr-name">Your name</label>
+                <input id="dr-name" name="Name" type="text" autocomplete="name" maxlength="100" required>
+              </div>
+              <div class="field">
+                <label for="dr-email">Your email</label>
+                <input id="dr-email" name="Email" type="email" autocomplete="email" maxlength="150" required>
+              </div>
+            </div>
+            <div class="field">
+              <label for="dr-phone">Phone number <small>(optional)</small></label>
+              <input id="dr-phone" name="Phone" type="tel" autocomplete="tel" maxlength="30">
+            </div>
+            <div class="field">
+              <label for="dr-num">How many numbers would you like?</label>
+              <select id="dr-num" name="How many numbers" required><option value="">Please choose</option><option>1 (£5 a month)</option><option>2 (£10 a month)</option><option>3 (£15 a month)</option><option>4 (£20 a month)</option><option>5 or more</option></select>
+            </div>
+            <div class="field check">
+              <input id="dr-age" name="Aged 16 or over" type="checkbox" value="Yes" required>
+              <label for="dr-age">I’m 16 or over</label>
+            </div>
+            <div class="field">
+              <label for="dr-msg">Anything else? For example, a favourite number <small>(optional)</small></label>
+              <textarea id="dr-msg" name="Message" maxlength="2000"></textarea>
+            </div>
+            <div class="hp" aria-hidden="true">
+              <label for="dr-website">Leave this empty</label>
+              <input id="dr-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn" type="submit">Ask to join</button>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <p class="note">We’ll use your details to set you up in the draw. Our <a href="privacy.html">privacy notice</a> has the details.</p>
+          </form>
+        </details>
       </div>
       <div>
         <p>There are four winners every month. The first three prizes depend on how many numbers are paid, and 4th prize is always £25.</p>
+        <!-- Latest winners: filled in by the socials bot's results. The example below shows if they can't be loaded -->
+        <div id="draw-winners" hidden></div>
+        <div id="draw-example">
         <!-- Worked example from the lottery rules (111 numbers x £5 = £555; total prizes £325) -->
         <p class="example-label">Example month: 111 numbers paid</p>
         <ul class="prizes">
@@ -254,6 +397,7 @@
           <li><b>£50</b><span>3rd</span></li>
           <li><b>£25</b><span>4th</span></li>
         </ul>
+        </div>
         <ul class="ticks">
           <li>Drawn every month and witnessed by two committee members</li>
           <li>Pay by standing order, and hold as many numbers as you like</li>
@@ -459,7 +603,8 @@
       <p class="note copy-row">Email link not opening? Copy our address: <span class="addr">newbyhallcricketclub@gmail.com</span> <button type="button" class="copy">Copy</button></p>
       <p class="note">Our <a href="privacy.html">privacy notice</a> explains how we use your details.</p>
 
-      <h3 class="anchor" id="committee" style="margin-top:2.75rem">Club committee</h3>
+      <details class="fold anchor" id="committee">
+        <summary><h3>Club committee</h3><span class="chev" aria-hidden="true"></span></summary>
       <ul class="people">
         <li><strong>Richard C. Compton</strong><span>Patron</span></li>
         <li><strong>Tony Sidwell</strong><span>President</span></li>
@@ -479,8 +624,10 @@
         <li><strong>Orlando Compton</strong><span>General Committee</span></li>
         <li><strong>Craig Somerville</strong><span>General Committee</span></li>
       </ul>
+      </details>
 
-      <h3 class="anchor" id="life-members" style="margin-top:2.75rem">Life members</h3>
+      <details class="fold anchor" id="life-members">
+        <summary><h3>Life members</h3><span class="chev" aria-hidden="true"></span></summary>
       <p>We’re proud to recognise our life members. Thank you for the support you have given, and continue to give, to the club.</p>
       <ul class="people">
         <li><strong>Phil Hardaker</strong></li>
@@ -500,6 +647,7 @@
         <li><strong>Richard Virr</strong></li>
         <li><strong>Vaughan Watts</strong></li>
       </ul>
+      </details>
 
       <!-- Club documents: replace a PDF in documents/ with the same file name to update it (see README.md) -->
       <h3 class="anchor" id="documents" style="margin-top:2.75rem">Club documents</h3>
