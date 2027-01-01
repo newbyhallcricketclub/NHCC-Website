@@ -34,9 +34,9 @@ The strip under the front page numbers comes from `data/whats-on.json` and shows
 
 ## Enquiry forms
 
-The playing, juniors and Monthly Draw forms go to the club Gmail. Until the one-off setup below is done, they open the visitor's own email app with their answers filled in.
+The playing, juniors and Monthly Draw forms are emailed to the club Gmail by a Google Apps Script called "Website enquiries", connected in January 2027. If `ENQUIRY_URL` in `js/site.js` is ever emptied, they open the visitor's own email app with their answers filled in instead.
 
-**One-off setup (so they send from the page):**
+**How it was set up (to do it again, or to replace the script).** If you only change the script, use **Deploy > Manage deployments > Edit > New version**, which keeps the same address.
 
 1. Signed in as the club Gmail, go to script.google.com and press **New project**. Name it "Website enquiries".
 2. Replace what's there with the contents of `scripts/enquiry_form.gs` and save.

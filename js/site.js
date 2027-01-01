@@ -131,7 +131,7 @@
      ENQUIRY_URL is the web app address of scripts/enquiry_form.gs, which emails each one to the
      club Gmail (see README.md). While it's empty, the form opens the visitor's own email app with
      their answers filled in, so the forms work either way. */
-  var ENQUIRY_URL = '';
+  var ENQUIRY_URL = 'https://script.google.com/macros/s/AKfycbxJxP1ux0S87_DO9-l5EcbRjjaDl0KBMGHI_JwsFCeTejFJqbFw3BAUqJFgQb8sNQsL/exec';
   var CLUB_EMAIL = 'newbyhallcricketclub@gmail.com';
   Array.prototype.forEach.call(document.querySelectorAll('form.enquiry'), function (f) {
     f.addEventListener('submit', function (e) {
